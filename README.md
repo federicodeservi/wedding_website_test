@@ -81,22 +81,70 @@ Le foto della galleria sono in `assets/img/` (file rinominati per soggetto: `mar
 
 ## Animazione iniziale
 
-Aprendo la home compare la busta della partecipazione: nomi in corsivo, arco con le cornici, sigillo di ceralacca verde col monogramma "M F". Al tocco (o con Invio) il sigillo si spezza, le due ante si aprono sulla fodera verde, dalla tasca sale il biglietto con "M F" tra due cuori e la data, poi la busta svanisce e parte l'hero. Esc la salta.
+Aprendo la home compare la busta della partecipazione: nomi in corsivo, arco con le cornici, sigillo di ceralacca verde col monogramma "M F" con un'onda che invita a toccarlo. Al tocco (o con Invio):
+
+1. il sigillo si preme, si spezza e le due meta' cadono, con qualche briciola di ceralacca (sui telefoni Android anche una piccola vibrazione);
+2. le due ante si aprono sulla fodera verde, facendosi ombra mentre girano;
+3. dalla tasca sale il biglietto con "M F" tra due cuori e la data, e dalla busta escono dei cuori;
+4. si entra nel biglietto: lo zoom parte dal suo centro, la carta copre lo schermo e si dissolve sull'hero, che parte in quel momento.
+
+Un secondo tocco durante l'apertura salta subito al sito, Esc salta tutto.
 
 - Compare una volta per sessione (si rivede chiudendo la scheda e riaprendo il sito) e non compare se si arriva su un'ancora, ad esempio `index.html#programma` dalla pagina di conferma.
+- Si puo' rivedere quando si vuole dal sigillo di ceralacca nel footer, in tutte e due le pagine: toccandolo si spezza e la busta ricompare (dalla pagina di conferma si torna alla home).
 - Con "riduci movimento" attivo nel sistema, al tocco la busta svanisce e basta.
-- Markup in cima a `index.html` (`#intro`), stile in `css/styles.css` (sezione "Intro"), logica in `js/main.js` (sezione "Intro"). Lo script inline nell'head decide se mostrarla.
+- Markup in cima a `index.html` (`#intro`), stile in `css/styles.css` (sezione "Intro"), logica in `js/main.js` (sezione "Intro"). Lo script inline nell'head decide se mostrarla. Il disegno della ceralacca sta in un `<svg class="svg-defs">` all'inizio del body di tutte e due le pagine, condiviso tra busta e footer.
+
+## Animazioni
+
+Tutte si spengono da sole con "riduci movimento" attivo nel sistema: in quel caso il sito e' fermo e completo.
+
+- **Disegni che prendono vita**: le piantine del prato, il mazzetto e le margherite ondeggiano attorno al gambo, ognuna col suo ritmo; i due cuori sopra la coppia fluttuano; gli altri cuori battono; i rami lilla crescono dalla base quando la loro sezione entra nello schermo, poi ondeggiano. Stili in fondo a `css/styles.css` ("Disegni che prendono vita").
+- **Petali**: scorrendo la home cade ogni tanto un petalo, lilla come il ramo o crema come le margherite (uno ogni 420 pixel scorsi, mai piu' di 6 insieme: `EVERY` e `MAX` in `js/main.js`, sezione "Petali").
+- **Cuori**: toccando un cuore qualsiasi scoppia in tanti cuoricini e poi ricresce (`js/main.js`, sezione "Cuori").
+- **Passaggio tra le pagine**: tra home e pagina di conferma il contenuto sfuma e la barra in alto resta ferma. Funziona nei browser che prevedono le transizioni tra pagine (Chrome, Edge, Safari recenti); negli altri si cambia pagina come prima.
+
+## Conto alla rovescia
+
+Sotto l'hero: giorni, ore e minuti alle 11:00 del 28 maggio (`WEDDING_DATE` in `js/main.js`). Il testo cambia avvicinandosi:
+
+| Quando | Testo |
+| --- | --- |
+| piu' di 30 giorni | "159 giorni 10 ore 31 minuti al grande giorno" |
+| da 30 a 7 giorni | "... al grande giorno, manca poco!" |
+| ultima settimana | "... e ci siamo quasi!" |
+| ultime 24 ore | "15 ore 0 minuti al nostro si'!" |
+| il 28 maggio, dalle 11 | "Adesso l'aperitivo!" (la tappa in corso) |
+| dopo la mezzanotte | "Grazie a tutti per aver festeggiato con noi" |
+
+## Programma dal vivo
+
+- La linea del programma si disegna scorrendo e ogni tappa ha un'icona a tratto (chiesa, calici, piatto, torta, note) che si disegna quando la linea la raggiunge; in fondo sboccia il mazzetto. Le icone sono SVG scritti direttamente in `index.html`, dentro `.timeline__icon`.
+- Il 28 maggio la tappa in corso viene evidenziata da sola: etichetta "Adesso", cornice corallo attorno all'icona, tappe passate in grigio. La mattina, prima delle 11, la cerimonia ha l'etichetta "Tra poco".
+- Gli orari per l'evidenziazione stanno in `index.html`: `data-start` su ogni `<li class="timeline__item">` e `data-end` sulla lista. **La festa non ha un orario di inizio nel programma: e' impostata alle 19:30, un'ora dopo la torta.** Se l'orario vero e' un altro basta cambiare quel `data-start`.
+
+### Anteprima di un altro momento
+
+Per vedere come sara' il sito in un altro giorno o a un'altra ora basta aggiungere `?ora=` all'indirizzo, in ora italiana:
+
+- `index.html?ora=2027-05-28T13:30` il giorno del matrimonio, durante l'aperitivo
+- `index.html?ora=2027-05-24` quattro giorni prima
+- `index.html?ora=2027-05-29T09:00` il giorno dopo
+
+Vale per conto alla rovescia e programma. La chiusura del modulo di conferma usa sempre l'ora vera.
 
 ## Disegni
 
 I disegni sono quelli della partecipazione e stanno in `assets/img/disegni/`, in WebP con lo sfondo trasparente:
 
-- `coppia.webp`, con i due cuori, in cima all'hero; `fiori-prato.webp` e `fiori-mazzo.webp` ai suoi piedi
+- `coppia-sola.webp` in cima all'hero, con sopra `coppia-cuore-sx.webp` e `coppia-cuore-dx.webp`: sono i due cuori ritagliati dal disegno e rimessi al loro posto, cosi' possono fluttuare. Ai piedi il prato e `fiori-mazzo.webp`
+- `prato-1.webp` ... `prato-4.webp`: le quattro piantine del prato, una per file, cosi' ognuna ondeggia per conto suo. In pagina stanno dentro `<span class="prato">`, che le rimette nelle posizioni del disegno intero (hero, busta iniziale, footer)
 - `libri.webp` accanto al titolo della storia
 - `ramo-lilla.webp` sul bordo dello schermo all'inizio di programma e regali. Da 980px in su scende accanto alla colonna stretta, sotto sta a cavallo tra due sezioni, nello spazio vuoto, cosi' non copre mai il testo
 - `cuore.webp` anche ai lati del conto alla rovescia, sopra i regali, accanto a "Ci sarete?" e al titolo della pagina di conferma, ai lati dei nomi nel footer
 - `fiori-mazzo.webp` in fondo alla linea del programma, due `margherita.webp` sotto la cerimonia in "I luoghi"
-- `fiori-prato.webp`, `cuore.webp` e `libri-occhiali.webp` in fondo al footer, in tutte e due le pagine
+- il prato, `cuore.webp` e `libri-occhiali.webp` in fondo al footer, in tutte e due le pagine
+- `coppia.webp` e `fiori-prato.webp` sono i disegni interi di partenza: le pagine non li usano piu', restano come originali
 
 Sono ritagliati dai fogli originali di Procreate. Il bianco attorno ai disegni e' trasparente, quello dentro (facce, mani, pagine, petali) e' rimasto bianco.
 
